@@ -1,7 +1,7 @@
 # Proyecto Final — Diseño e Implementación de una Red Empresarial (Equipo 3)
 
 
-> **Actualización de validación — 08/11/2026:** la documentación histórica de este archivo describe versiones anteriores del Employee Tracker. La variante actual transmite lecturas sintéticas por Bluetooth **desde el beacon**, PC4 las reenvía por TCP y PC7 recibe alertas. Consultar [cierre funcional](https://github.com/YeisonD6/rcd-equipo3/wiki/Cierre-funcional) y [capturas 08/11](https://github.com/YeisonD6/rcd-equipo3/wiki/Evidencias-de-validacion). No interpretar pruebas IPsec IPv4 como demostración de cifrado del túnel IPv6.
+> **Alcance del informe.** La entrega corresponde al montaje `Proyecto_RCD_Final.pkt`. En el Employee Tracker vigente, el beacon transmite las lecturas por Bluetooth, PC4 las reenvía por TCP y PC7 recibe los eventos y las alertas. Las capturas del 7 de noviembre pertenecen a la versión anterior del emisor y se conservan identificadas como históricas. El cifrado IPsec se comprobó para tráfico IPv4 entre sedes; el túnel IPv6 (protocolo 41) no cuenta con una prueba de cifrado. El detalle está en el [cierre funcional](https://github.com/YeisonD6/rcd-equipo3/wiki/Cierre-funcional) y en las [evidencias de validación](https://github.com/YeisonD6/rcd-equipo3/wiki/Evidencias-de-validacion).
 
 **Asignatura:** Redes y Comunicación de Datos (2026-2)\
 **Integrantes:** Juan David Rubio · Yeison David Niño · Miguel Medina\
@@ -13,6 +13,35 @@
 [Revisión del repositorio (PR #1)](https://github.com/YeisonD6/rcd-equipo3/pull/1) · [Manifiesto SHA-256](https://github.com/YeisonD6/rcd-equipo3/blob/8b83e062bf053205c11c92f3719f1a759f7b824f/MANIFIESTO_SHA256.txt)
 
 ![Topología General implementada en Cisco Packet Tracer](https://raw.githubusercontent.com/YeisonD6/rcd-equipo3/8b83e062bf053205c11c92f3719f1a759f7b824f/wiki/final_topologia.png)
+
+## Contenido
+
+1. [Síntesis de la metodología](#1-síntesis-de-la-metodología-estructurada)
+2. [Esquema de direccionamiento IPv4 e IPv6](#2-esquema-de-direccionamiento-ipv4-e-ipv6-y-tablas-de-subredes)
+3. [Respuestas a las preguntas guía del procedimiento](#3-respuestas-a-las-preguntas-guía-de-la-sección-de-procedimiento)
+4. [Resultados y análisis](#4-resultados-y-análisis-de-la-experimentación)
+5. [Retos técnicos y soluciones](#5-retos-técnicos-presentados-y-soluciones-aplicadas-análisis-por-capas-tcpip)
+6. [Conclusiones y recomendaciones](#6-conclusiones-y-recomendaciones)
+7. [Roles y contribuciones](#7-roles-actividades-y-contribuciones-del-equipo)
+8. [Declaración de uso de IA](#8-declaración-obligatoria-de-uso-de-inteligencia-artificial-sección-46)
+9. [Referencias IEEE](#9-referencias-bibliográficas-normas-ieee)
+
+### Correspondencia con el enunciado
+
+| Requisito del enunciado (sección 4.4 y 4.6) | Ubicación en la Wiki |
+|---|---|
+| Síntesis de la metodología de diseño, montaje, configuración y verificación | Sección 1 |
+| Resultados de configuración y verificación de la topología y los servicios | Sección 4.1 y [Evidencias de validación](https://github.com/YeisonD6/rcd-equipo3/wiki/Evidencias-de-validacion) |
+| Respuestas a las preguntas guía del Procedimiento (puntos 1 a 10) | Secciones 2 y 3 |
+| Resultados y Análisis, punto 1 (direccionamiento y tablas) | Sección 2 |
+| Resultados y Análisis, punto 2 (montaje, configuración y validación) | Sección 4.1 |
+| Resultados y Análisis, punto 3 (flujo del Employee Tracker) | Sección 4.2 |
+| Resultados y Análisis, punto 4 (flujo SNMP get y set) | Sección 4.3 |
+| Retos y cómo se resolvieron | Sección 5 |
+| Conclusiones, recomendaciones y referencias IEEE | Secciones 6 y 9 |
+| Rol, actividades y contribuciones verificables de cada integrante | Sección 7 y [actas](https://github.com/YeisonD6/rcd-equipo3/blob/8b83e062bf053205c11c92f3719f1a759f7b824f/actas/ACTA_01.md) |
+| Declaración de uso de IA | Sección 8 y [Declaración de IA](https://github.com/YeisonD6/rcd-equipo3/wiki/Declaracion-de-IA) |
+| Configuraciones exportadas (`show running-config`) | [Exportaciones](https://github.com/YeisonD6/rcd-equipo3/wiki/Exportaciones) |
 
 ---
 
@@ -105,6 +134,18 @@ Para las intranets se reemplazó $X = 3$ en los prefijos `/48` del enunciado, as
 
 ## 3. Respuestas a las Preguntas Guía de la Sección de Procedimiento
 
+### Puntos 1 y 2: Esquema de direccionamiento y montaje de la topología
+> **Desarrolle un esquema de direccionamiento IPv6 e IPv4 y monte la topología con routers 2811, switches 2960 y el Multilayer Switch 3650. Consulte cómo configurar un Switch L3 en Cisco Packet Tracer.**
+
+* **Direccionamiento:** el esquema completo, con $X = 3$, está en la [sección 2](#2-esquema-de-direccionamiento-ipv4-e-ipv6-y-tablas-de-subredes) y en el libro [`direccionamiento_y_rubrica.xlsx`](https://github.com/YeisonD6/rcd-equipo3/blob/8b83e062bf053205c11c92f3719f1a759f7b824f/direccionamiento_y_rubrica.xlsx).
+* **Montaje:** se usaron 6 routers `2811` con módulo serial `NM-4A/S`, 6 switches `2960-24TT` y un `3650-24PS` en Madrid. La configuración básica de cada equipo incluye nombre, `enable secret`, usuario local, `service password-encryption`, acceso por SSHv2 y banner.
+* **Switch de capa 3 (`MLSW_MAD`):** el 3650 conmuta en capa 2 por defecto. Para que enrute se aplicó el siguiente procedimiento, visible en su [configuración exportada](https://github.com/YeisonD6/rcd-equipo3/blob/8b83e062bf053205c11c92f3719f1a759f7b824f/configuraciones/MLSW_MAD_running.txt):
+  1. Activar el enrutamiento con `ip routing` e `ipv6 unicast-routing`.
+  2. Crear las VLAN `35`, `40`, `80` y `99` y una interfaz virtual (SVI) por cada una, con su dirección IPv4 e IPv6 como puerta de enlace de la VLAN.
+  3. Convertir el puerto hacia `R2_ESP` en puerto enrutado con `no switchport` (`GigabitEthernet1/0/1`, `10.3.200.2/30` y `2001:1200:EB23:200::2/64`).
+  4. Dejar los puertos hacia `SW4_MAD` y `SW5_MAD` como troncales 802.1Q.
+  5. Publicar las redes con `ipv6 ospf 3 area 0` en las SVI y con rutas estáticas IPv4 en `R2_ESP` hacia el switch.
+
 ### Pregunta 3: Asignación de Direccionamiento
 > **¿Qué método(s) de asignación se debe(n) configurar? ¿En qué terminales se deben configurar los servicios requeridos?**
 
@@ -159,6 +200,23 @@ En Madrid, el acceso de PC7 a R2_ESP se documentó después de ajustar la ACL de
 1. **Agente de Retransmisión DHCP (`ip helper-address 10.3.40.10`):** Indispensable porque los mensajes `DHCPDISCOVER` son tramas de broadcast que no cruzan routers ni límites de VLAN; el *relay* convierte la solicitud en unicast hacia el `DHCP_Server` central ubicado en la VLAN 40 de Bogotá.
 2. **Protocolo `SSHv2` (`transport input ssh`, `login local`) y Cifrado de Contraseñas (`service password-encryption`, `enable secret`):** Asegura la administración remota por consola virtual (`line vty 0 4`) evitando el envío de credenciales en texto plano que ocurriría con Telnet.
 3. **Protección de Capa 2 (`Rapid-PVST+`, `spanning-tree portfast` y `bpduguard enable`):** Garantiza convergencia inmediata en los puertos de acceso hacia PCs/servidores y apaga automáticamente el puerto si alguien conecta un switch no autorizado que emita BPDUs.
+
+### Punto 9: Solución Employee Tracker
+> **Desarrolle una solución de seguimiento con Tracker App (PC4), Tracker Relay (Tracker Server en la DMZ) y Tracker Dashboard (PC7) sobre sockets TCP.**
+
+| Componente del enunciado | Equipo | Implementación | Fuente de referencia |
+|---|---|---|---|
+| Beacon BLE simulado | `Beacon_Employee` | Genera cada segundo el identificador `EMP-001`, la posición (X, Y) entre 0 y 100 y la actividad, y los emite por Bluetooth. | [`pt_beacon.js`](https://github.com/YeisonD6/rcd-equipo3/blob/8b83e062bf053205c11c92f3719f1a759f7b824f/tracker/pt_beacon.js) |
+| Tracker App | `PC4` (Bogotá, VLAN 80) | Recibe la lectura por Bluetooth, la valida y la envía por TCP a `10.3.10.50:5000`. | [`pt_pc4.js`](https://github.com/YeisonD6/rcd-equipo3/blob/8b83e062bf053205c11c92f3719f1a759f7b824f/tracker/pt_pc4.js) |
+| Tracker Relay | `Tracker_Server` (DMZ) | Calcula las alertas, confirma a PC4 con `ACK` y reenvía el evento a `10.3.81.17:5001`. | [`pt_server.js`](https://github.com/YeisonD6/rcd-equipo3/blob/8b83e062bf053205c11c92f3719f1a759f7b824f/tracker/pt_server.js) |
+| Tracker Dashboard | `PC7` (Madrid, VLAN 80) | Muestra el último evento, un historial de diez registros y las alertas. | [`pt_pc7.js`](https://github.com/YeisonD6/rcd-equipo3/blob/8b83e062bf053205c11c92f3719f1a759f7b824f/tracker/pt_pc7.js) |
+
+Las dos alertas exigidas están implementadas en el servidor: `ZONA_RESTRINGIDA` tras 60 segundos continuos en la región $X \ge 80$, $Y \ge 80$, y `CAMBIO_BRUSCO` al pasar de «En reposo» a «Alta actividad». El análisis del flujo está en la [sección 4.2](#42-evaluación-del-flujo-bidireccional-de-la-solución-employee-tracker-punto-3). El bonus de la aplicación Web en el navegador de PC7 no se implementó, porque el modelo `PC-PT` no admite un servidor HTTP en la pestaña Programming (ver sección 5).
+
+### Punto 10: Documentación de las configuraciones
+> **Documente las configuraciones de los routers y switches en un archivo .txt.**
+
+La carpeta [`configuraciones/`](https://github.com/YeisonD6/rcd-equipo3/tree/8b83e062bf053205c11c92f3719f1a759f7b824f/configuraciones) contiene el `show running-config` de los 13 equipos IOS (6 routers, 6 switches 2960 y `MLSW_MAD`). La página [Exportaciones](https://github.com/YeisonD6/rcd-equipo3/wiki/Exportaciones) lista cada archivo y precisa su fecha de obtención.
 
 ---
 
@@ -328,10 +386,12 @@ En cumplimiento del numeral 4.6 de la guía del proyecto final, el equipo declar
 1. **Herramientas de IA Consultadas:**
    * **ChatGPT / OpenAI Codex (con integración MCP para Packet Tracer)**
    * **Google Gemini (Asistente de programación y documentación en el entorno de trabajo)**
+   * **Claude (Anthropic):** revisión de la Wiki frente al enunciado y la rúbrica el 10 de noviembre de 2026.
 2. **Enlace Público de Conversación y Registro de Instrucciones:**
    * **Enlace compartido de la sesión de trabajo en ChatGPT:** [https://chatgpt.com/s/cx_6aee127155d48191abedc299873f795d](https://chatgpt.com/s/cx_6aee127155d48191abedc299873f795d)
    * **Conversación de auditoría del 8 de noviembre:** [ChatGPT](https://chatgpt.com/share/6af11005-fd58-83e9-b77f-858093f84483).
    * **Registro de prompts e instrucciones enviadas:** Documentado en [`DECLARACION_IA.md`](https://github.com/YeisonD6/rcd-equipo3/wiki/Declaracion-de-IA). Las consultas abarcaron la estructuración del plan de direccionamiento con $X=3$, la sintaxis de redistribución EIGRP/OSPF sin bucles, la programación de sockets TCP en la API JavaScript de Packet Tracer (`TCPClient`/`TCPServer`), la corrección de las comunidades SNMP en `SW1_BOG`, `R2_ESP` y `MLSW_MAD`, y la estructuración del reporte técnico bajo normas IEEE.
+   * **Revisión con Claude del 10 de noviembre:** la instrucción enviada y los cambios aplicados están en la [sección 5 de la Declaración de IA](https://github.com/YeisonD6/rcd-equipo3/wiki/Declaracion-de-IA#5-revisión-de-la-wiki-con-claude-10-de-noviembre).
 3. **Proceso de Validación y Aplicación por parte del Equipo:**
    * El equipo contrastó las propuestas mediante pruebas específicas. El [registro detallado](https://github.com/YeisonD6/rcd-equipo3/wiki/Declaracion-de-IA#4-auditor%C3%ADa-del-8-de-noviembre) distingue los resultados observados y las propuestas descartadas.
    * Las comprobaciones históricas en Cisco Packet Tracer 9.0.1 incluyen:
