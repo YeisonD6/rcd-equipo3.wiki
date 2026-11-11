@@ -3,6 +3,7 @@
 ## 1. Herramientas de IA Consultadas
 * **ChatGPT / OpenAI Codex (con integración MCP de Cisco Packet Tracer)**
 * **Google Gemini (Asistente de programación y documentación en el entorno de trabajo local)**
+* **Claude (Anthropic), modelo Claude Fable 5.2:** revisión final de la Wiki (sección 5).
 
 ## 2. Enlace de Conversación e Instrucciones Suministradas
 * **Enlace público de la conversación en ChatGPT:**\
@@ -45,5 +46,23 @@ El equipo contrastó las propuestas seleccionadas en las pruebas históricas dir
 | SLAAC e IPsec | Se cotejó la configuración automática de PC4 y la conectividad IPv6 reportada con los contadores ESP del selector IPv4. El alcance del cifrado del protocolo 41 sigue abierto. |
 | SNMP | Se distinguió el GET/SET a R2_ESP del timeout directo al switch multicapa y se conservó el diagnóstico de la PDU. |
 | Cierre documental | Codex cotejó los archivos con el manifiesto del ZIP y revisó la sintaxis de los cuatro JavaScript y las rutas de las evidencias. La correspondencia exacta con Programming requiere comparación directa en el simulador. |
+
+## 5. Revisión de la Wiki con Claude (10 de noviembre)
+
+**Herramienta.** Claude (Anthropic), en una sesión con acceso al repositorio y a la Wiki.
+
+**Instrucción enviada.** Se adjuntaron el enunciado y la rúbrica del proyecto y se pidió, textualmente en lo pertinente:
+
+> *"revisame la [wiki] https://github.com/YeisonD6/rcd-equipo3 y dime si cumple con los parametros del documento que te envie [...] si no es asi dame la wiki perfecta y subela, hay unas [capturas] borrosas arreglalas [...] y que [todo] lo que el profe pide en la wiki"*
+
+**Qué hizo la herramienta.** Comparó la Wiki con la sección 4 del enunciado y con la hoja `T_1` de la rúbrica, y aplicó cambios de redacción y organización sobre contenido que el equipo ya había producido:
+
+| Cambio | Alcance |
+|---|---|
+| Índice y tabla de correspondencia con el enunciado en la portada | Organización. No añade resultados. |
+| Respuestas explícitas a los puntos 1, 2, 9 y 10 del Procedimiento | Redactadas a partir de las configuraciones exportadas, el protocolo del Tracker y las tablas existentes. |
+| Aviso de alcance en la portada | Sustituye el aviso anterior con la misma información. |
+
+**Validación.** Cada cambio se puede comprobar contra el repositorio: el procedimiento del switch de capa 3 coincide con `MLSW_MAD_running.txt` (`ip routing`, `ipv6 unicast-routing`, `no switchport` en `GigabitEthernet1/0/1` y las SVI); y la tabla del Tracker coincide con los cuatro archivos de `tracker/`. El equipo revisó el texto resultante antes de la entrega. La herramienta no ejecutó Packet Tracer ni produjo resultados de prueba: todas las evidencias provienen de las sesiones del equipo en el simulador.
 
 [Evidencias de validación](https://github.com/YeisonD6/rcd-equipo3/wiki/Evidencias-de-validacion) · [Transcripciones y alcance](https://github.com/YeisonD6/rcd-equipo3/wiki/Cierre-funcional)
