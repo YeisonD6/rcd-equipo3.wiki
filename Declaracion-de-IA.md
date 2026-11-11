@@ -66,3 +66,18 @@ El equipo contrastó las propuestas seleccionadas en las pruebas históricas dir
 **Validación.** Cada cambio se puede comprobar contra el repositorio: el procedimiento del switch de capa 3 coincide con `MLSW_MAD_running.txt` (`ip routing`, `ipv6 unicast-routing`, `no switchport` en `GigabitEthernet1/0/1` y las SVI); y la tabla del Tracker coincide con los cuatro archivos de `tracker/`. El equipo revisó el texto resultante antes de la entrega. La herramienta no ejecutó Packet Tracer ni produjo resultados de prueba: todas las evidencias provienen de las sesiones del equipo en el simulador.
 
 [Evidencias de validación](https://github.com/YeisonD6/rcd-equipo3/wiki/Evidencias-de-validacion) · [Transcripciones y alcance](https://github.com/YeisonD6/rcd-equipo3/wiki/Cierre-funcional)
+
+## 6. Redacción de la Wiki con Claude (10 de noviembre)
+
+**Herramienta.** Claude (Anthropic), en una segunda sesión con acceso a los archivos del equipo.
+
+**Instrucción enviada.** Se adjuntaron el índice de evidencias del 10 de noviembre y las trece salidas de `show running-config` de ese día, y se pidió textualmente:
+
+> *"dame la wiki ya hecha para copiar y pegar"*
+
+> *"actualizala"*
+
+**Qué hizo la herramienta.** Redactó la página principal de la Wiki con las capturas y configuraciones del 10 de noviembre, incorporó la tabla de correspondencia y los puntos 1, 2, 9 y 10 de la revisión descrita en la sección 5, y subió al repositorio las carpetas `evidencias/validacion_2026-11-10/` y `configuraciones/2026-11-10/`.
+
+**Validación.** Los datos de direccionamiento, enrutamiento, ACL, SNMP e IPsec se contrastaron con los archivos `*_running.txt` y con `e1_r1_ipsec_sa.txt`. Las descripciones de las figuras provienen del índice de evidencias elaborado durante la sesión de pruebas. La herramienta no ejecutó Packet Tracer en esta sesión.
+
