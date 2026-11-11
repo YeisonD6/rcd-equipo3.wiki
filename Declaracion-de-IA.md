@@ -81,3 +81,9 @@ El equipo contrastó las propuestas seleccionadas en las pruebas históricas dir
 
 **Validación.** Los datos de direccionamiento, enrutamiento, ACL, SNMP e IPsec se contrastaron con los archivos `*_running.txt` y con `e1_r1_ipsec_sa.txt`. Las descripciones de las figuras provienen del índice de evidencias elaborado durante la sesión de pruebas. La herramienta no ejecutó Packet Tracer en esta sesión.
 
+
+## Documento en Word
+
+[Descargar resumen técnico y declaración de uso de IA](https://raw.githubusercontent.com/YeisonD6/rcd-equipo3/main/documentos/Resumen_y_Declaracion_IA_RCD_Equipo3_Final_Complementado.docx)
+
+Documento de 18 páginas con el resumen técnico, la declaración de IA, las evidencias y el complemento técnico del proyecto.

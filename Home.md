@@ -6,7 +6,7 @@
 **Montaje de entrega:** [`Proyecto_RCD_Final.pkt`](https://github.com/YeisonD6/rcd-equipo3/blob/main/Proyecto_RCD_Final.pkt)  
 **Fecha de la validación final:** 10 de noviembre de 2026 (zona America/Bogota, UTC−05:00)
 
-[Configuraciones exportadas](https://github.com/YeisonD6/rcd-equipo3/tree/main/configuraciones/2026-11-10) · [Evidencias del 10 de noviembre](https://github.com/YeisonD6/rcd-equipo3/blob/main/evidencias/validacion_2026-11-10/INDICE.md) · [Actas](https://github.com/YeisonD6/rcd-equipo3/blob/main/actas/ACTA_01.md) · [Matriz de contribuciones](https://github.com/YeisonD6/rcd-equipo3/blob/main/actas/MATRIZ_CONTRIBUCIONES.md) · [Declaración de IA](https://github.com/YeisonD6/rcd-equipo3/blob/main/DECLARACION_IA.md)
+[Configuraciones exportadas](https://github.com/YeisonD6/rcd-equipo3/tree/main/configuraciones/2026-11-10) · [Evidencias del 10 de noviembre](https://github.com/YeisonD6/rcd-equipo3/blob/main/evidencias/validacion_2026-11-10/INDICE.md) · [Actas](https://github.com/YeisonD6/rcd-equipo3/blob/main/actas/ACTA_01.md) · [Matriz de contribuciones](https://github.com/YeisonD6/rcd-equipo3/blob/main/actas/MATRIZ_CONTRIBUCIONES.md) · [Declaración de IA](https://github.com/YeisonD6/rcd-equipo3/blob/main/DECLARACION_IA.md) · [Documento Word](https://raw.githubusercontent.com/YeisonD6/rcd-equipo3/main/documentos/Resumen_y_Declaracion_IA_RCD_Equipo3_Final_Complementado.docx)
 
 ## Contenido
 
