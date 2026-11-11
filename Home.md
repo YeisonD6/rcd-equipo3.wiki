@@ -634,40 +634,6 @@ Las reuniones del 28 de octubre, el 2 de noviembre y el 7 de noviembre están re
 - Google Gemini, como asistente de programación y documentación.
 - Claude (Anthropic), en dos sesiones del 10 de noviembre: una revisó la Wiki frente al enunciado y la rúbrica, y otra redactó esta versión a partir de las configuraciones exportadas y del índice de evidencias de ese día.
 
-### Enlaces e instrucciones enviadas
-
-- Conversación de trabajo en ChatGPT: <https://chatgpt.com/s/cx_6aee127155d48191abedc299873f795d>
-- Conversación de auditoría del 8 de noviembre: <https://chatgpt.com/share/6af11005-fd58-83e9-b77f-858093f84483>
-
-Instrucciones transcritas:
-
-> con el mcp, plantea y realiza eso
-
-> PLEASE IMPLEMENT THIS PLAN: # Proyecto final RCD Equipo 3
-
-> revisa de nuevo, ya abri el proyecto y continua
-
-> continua y acaba
-
-> AYUDAME BAJANDO ESTE PROYECTO DE GIT, Y HACER UNA EXPLICACION EN GENERAL DE TODO LO QUE SE HA ECHO Y ESO
-
-> Que hace falta, mira esta es la guia del laboratorio
-
-> Pero como tal en la implementacion del laboratorio en cisco, que hace falta para hacerlo?
-
-> A ver ayudame a terminar de configurar lo que falta paso a paso
-
-> Listo, actualiza la wiki y completa todo lo que falte y añade este que es el montaje final con todo lo que me dijiste para que quedara el 100% terminado
-
-> revisame la [wiki] https://github.com/YeisonD6/rcd-equipo3 y dime si cumple con los parametros del documento que te envie [...] si no es asi dame la wiki perfecta y subela, hay unas [capturas] borrosas arreglalas [...] y que [todo] lo que el profe pide en la wiki
-
-> dame la wiki ya hecha para copiar y pegar
-
-> actualizala
-
-Las tres últimas instrucciones se enviaron a Claude. La penúltima iba acompañada del índice de evidencias y de las trece configuraciones del 10 de noviembre. El registro completo está en la página [Declaración de IA](https://github.com/YeisonD6/rcd-equipo3/wiki/Declaracion-de-IA).
-
-### Validación y aplicación
 
 | Asistencia de la IA | Cómo se validó |
 |---|---|
